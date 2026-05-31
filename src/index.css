@@ -1,0 +1,134 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------------------------------------------------------------------------
+   Base / reset
+   --------------------------------------------------------------------------- */
+:root {
+  color-scheme: dark;
+  /* Safe-area fallbacks so layouts behave even off-device (e.g. desktop preview) */
+  --sat: env(safe-area-inset-top, 0px);
+  --sab: env(safe-area-inset-bottom, 0px);
+  --sal: env(safe-area-inset-left, 0px);
+  --sar: env(safe-area-inset-right, 0px);
+  --nav-h: 68px;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: #07070b;
+  /* Prevent the iOS rubber-band / horizontal scroll bugs */
+  overscroll-behavior-y: none;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: theme('fontFamily.sans');
+  color: #f4f4f6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  /* Stop long-press text selection feeling un-native */
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+#root {
+  min-height: 100dvh;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+input,
+textarea {
+  -webkit-user-select: text;
+  user-select: text;
+  /* font-size >= 16px stops iOS from auto-zooming on focus */
+  font-size: 16px;
+}
+
+button {
+  font-family: inherit;
+}
+
+/* ---------------------------------------------------------------------------
+   Reusable component classes
+   --------------------------------------------------------------------------- */
+@layer components {
+  /* The app never exceeds a phone width, even on desktop — centered "device" */
+  .app-frame {
+    @apply mx-auto w-full max-w-[480px] min-h-[100dvh] relative;
+  }
+
+  .safe-top {
+    padding-top: var(--sat);
+  }
+
+  /* Page content padding: leaves room for the floating bottom nav + home bar */
+  .page {
+    @apply px-5;
+    padding-top: calc(var(--sat) + 8px);
+    padding-bottom: calc(var(--nav-h) + var(--sab) + 28px);
+  }
+
+  .card {
+    @apply rounded-3xl bg-ink-800/80 border border-white/5 shadow-card backdrop-blur-xl;
+  }
+
+  .card-glow {
+    @apply card;
+    box-shadow: 0 10px 40px -12px rgba(0, 0, 0, 0.7),
+      0 0 60px -28px rgba(124, 92, 255, 0.55);
+  }
+
+  .pill {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl font-semibold
+      transition active:scale-[0.97] select-none;
+    min-height: 48px; /* generous touch target */
+  }
+
+  .btn-primary {
+    @apply btn bg-brand-gradient text-ink-950 shadow-glow px-5;
+  }
+
+  .btn-ghost {
+    @apply btn bg-white/5 text-white/90 border border-white/10 px-5;
+  }
+
+  .input {
+    @apply w-full rounded-2xl bg-ink-700/70 border border-white/10 px-4 py-3
+      text-base text-white placeholder-white/35 outline-none
+      focus:border-brand-500/70 transition;
+  }
+
+  .section-title {
+    @apply text-white/50 text-xs font-bold uppercase tracking-[0.18em];
+  }
+
+  /* Subtle top scrim that fades content under the status bar */
+  .scrim-top {
+    @apply pointer-events-none fixed top-0 left-0 right-0 z-30;
+    height: calc(var(--sat) + 12px);
+    background: linear-gradient(180deg, #07070b 30%, rgba(7, 7, 11, 0));
+  }
+}
+
+/* Hide scrollbars but keep scroll (native-feeling horizontal rails) */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
